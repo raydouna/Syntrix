@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+
+  # ── API FastAPI ──────────────────────────────────────────────────────
+  api:
+    build: .
+    expose:
+      - "8000"          # interne uniquement — nginx proxie vers lui
+    environment:
+      - RESCUESYNC_ENV=production
+      - RESCUESYNC_TICK_INTERVAL=1.0
+      - RESCUESYNC_NUM_AMBULANCES=8
+      - SECRET_KEY=${SECRET_KEY:-changeme-generate-a-real-secret}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Dashboard React + nginx proxy ───────────────────────────────────
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"         # seul port exposé publiquement
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    name: rescuesync

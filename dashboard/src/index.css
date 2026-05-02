@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #00D4B4;
+  --amber: #F59E0B;
+  --bg: #0a0f1e;
+  --surface: #111827;
+  --border: #1f2937;
+}
+
+body {
+  margin: 0;
+  background: #0a0f1e;
+  color: #e5e7eb;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+@keyframes pulse-teal {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #00D4B4; }
+  50%       { opacity: 0.7; box-shadow: 0 0 16px #00D4B4; }
+}
+@keyframes pulse-amber {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #F59E0B; }
+  50%       { opacity: 0.7; box-shadow: 0 0 16px #F59E0B; }
+}
+@keyframes slide-in {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes fade-up {
+  from { transform: translateY(6px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.pulse-teal  { animation: pulse-teal  1.5s ease-in-out infinite; }
+.pulse-amber { animation: pulse-amber 1.2s ease-in-out infinite; }
+.slide-in    { animation: slide-in 0.3s ease-out; }
+.fade-up     { animation: fade-up  0.4s ease-out; }
+.spin        { animation: spin-ring 1s linear infinite; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 2px; }
